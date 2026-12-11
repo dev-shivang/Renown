@@ -1,0 +1,75 @@
+/*
+ * Design tokens.
+ * Dark "Cinema Luxe" is the default. Light "Editorial" is applied with
+ * <html data-theme="light">. `.on-dark` pins a subtree to the dark palette;
+ * use it for anything that behaves like a screen (video frames, player).
+ */
+@property --amb {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #c9a96e;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Colour */
+  --bg: #0b0b0c;
+  --s1: #141416;
+  --ink: #ede8e0;
+  --mut: #a29e96;
+  --acc: #c9a96e;
+  --line: rgba(237, 232, 224, 0.16);
+  --rec: #e0503f;
+
+  /* Surfaces that change with theme */
+  --lb: #000; /* letterbox bars */
+  --nav-bg: linear-gradient(rgba(5, 5, 6, 0.7), rgba(5, 5, 6, 0));
+  --hud-bg: linear-gradient(rgba(5, 5, 6, 0), rgba(5, 5, 6, 0.6));
+  --intro-bg: #000;
+  --flash: #f4efe6;
+  --beam: rgba(237, 226, 205, 0.16);
+  --amb: #c9a96e; /* ambient glow, set per industry at runtime */
+
+  /* Type */
+  --serif: var(--font-serif), Georgia, 'Times New Roman', serif;
+  --sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Layout */
+  --gutter: max(4vw, 16px);
+  --max: 1320px;
+  --radius: 4px;
+  --nav-h: 76px;
+
+  transition: --amb 1.4s var(--ease);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f1ec;
+  --s1: #e8e2d8;
+  --ink: #16130f;
+  --mut: #625c53;
+  --acc: #8a682a;
+  --line: rgba(22, 19, 15, 0.16);
+  --lb: #f4f1ec;
+  --nav-bg: rgba(244, 241, 236, 0.9);
+  --hud-bg: linear-gradient(rgba(244, 241, 236, 0), rgba(244, 241, 236, 0.88));
+  --intro-bg: #f4f1ec;
+  --flash: #fff;
+  --beam: rgba(201, 169, 110, 0.24);
+}
+
+.on-dark {
+  --bg: #0b0b0c;
+  --s1: #141416;
+  --ink: #ede8e0;
+  --mut: #a29e96;
+  --acc: #c9a96e;
+  --line: rgba(237, 232, 224, 0.16);
+  color: var(--ink);
+}

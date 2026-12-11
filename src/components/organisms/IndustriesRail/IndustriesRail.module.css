@@ -1,0 +1,40 @@
+.rail {
+  position: relative;
+}
+
+.track {
+  display: flex;
+  gap: 2.4vw;
+  height: 100svh;
+  align-items: center;
+  padding-inline: var(--gutter);
+  width: max-content;
+}
+
+.intro {
+  width: min(500px, 80vw);
+  flex: none;
+  display: grid;
+  gap: 22px;
+  padding-right: 3vw;
+}
+
+.intro > p:first-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 899px) {
+  .track {
+    flex-direction: column;
+    width: auto;
+    height: auto;
+    padding-block: 96px;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .intro {
+    width: auto;
+    padding: 0 0 20px;
+  }
+}

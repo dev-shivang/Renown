@@ -1,0 +1,70 @@
+.field {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.label {
+  font-size: 13px;
+  color: var(--mut);
+}
+
+.control {
+  font-size: 16px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  border-radius: 0;
+  caret-color: var(--acc);
+  transition: border-color 0.3s;
+}
+
+.control:hover {
+  border-color: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.control:focus {
+  outline: none;
+  border-color: var(--acc);
+}
+
+/* Grows with its content instead of showing the browser's resize grip. */
+textarea.control {
+  resize: none;
+  min-height: 110px;
+  field-sizing: content;
+  max-height: 50svh;
+}
+
+/* Browser autofill paints fields blue or yellow; keep them on-theme. */
+.control:-webkit-autofill,
+.control:-webkit-autofill:hover,
+.control:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+  box-shadow: 0 0 0 1000px var(--bg) inset;
+  transition: background-color 9999s;
+}
+
+.invalid .control,
+.invalid button[role='combobox'] {
+  border-color: var(--rec);
+}
+
+.error {
+  font-size: 13px;
+  color: var(--rec);
+  animation: error-in 0.4s var(--ease);
+}
+
+@keyframes error-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

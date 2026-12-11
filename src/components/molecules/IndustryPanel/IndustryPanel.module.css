@@ -1,0 +1,76 @@
+.panel {
+  position: relative;
+  flex: none;
+  width: clamp(320px, 54vw, 860px);
+  height: 74svh;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--s1);
+}
+
+.text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: clamp(20px, 3vw, 36px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.72));
+}
+
+.title {
+  font-size: clamp(44px, 5.4vw, 84px);
+}
+
+.line {
+  max-width: 34ch;
+  color: rgba(237, 232, 224, 0.85);
+  margin-top: 6px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(24px, 3.4vw, 48px);
+  border: 1px solid var(--line);
+}
+
+.card .title {
+  font-size: clamp(44px, 5vw, 80px);
+  margin-bottom: 16px;
+}
+
+.card > a {
+  align-self: flex-start;
+}
+
+.eyebrow {
+  font-size: 13px;
+  color: var(--mut);
+  margin-bottom: 18px;
+}
+
+.body {
+  font-size: 18px;
+  color: var(--mut);
+  max-width: 30ch;
+}
+
+@media (min-width: 900px) {
+  .card {
+    width: clamp(320px, 36vw, 560px);
+  }
+}
+
+@media (max-width: 899px) {
+  .panel {
+    width: 100%;
+    height: min(72svh, 640px);
+  }
+}

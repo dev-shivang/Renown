@@ -1,0 +1,12 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px 40px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.aside {
+  max-width: 36ch;
+}

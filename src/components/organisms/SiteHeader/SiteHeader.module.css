@@ -1,0 +1,94 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px var(--gutter);
+  background: var(--nav-bg);
+  transition:
+    transform 0.8s var(--ease),
+    background 0.7s;
+}
+
+:global(:root[data-theme='light']) .header {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.hidden {
+  transform: translateY(-110%);
+}
+
+.logo {
+  font: 500 26px/1 var(--serif);
+  text-decoration: none;
+}
+
+.right {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.links > a:not(.cta) {
+  text-decoration: none;
+  font-size: 14px;
+  color: var(--mut);
+  transition: color 0.3s;
+}
+
+.links > a:not(.cta):hover {
+  color: var(--ink);
+}
+
+.cta {
+  min-height: 44px;
+}
+
+.menuButton {
+  display: none;
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+}
+
+.sheet a {
+  font: 500 52px/1.1 var(--serif);
+  text-decoration: none;
+}
+
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+@media (max-width: 860px) {
+  .links {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}

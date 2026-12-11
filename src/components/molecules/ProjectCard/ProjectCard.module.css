@@ -1,0 +1,141 @@
+.card {
+  grid-column: span 12;
+  display: block;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+}
+
+.wide {
+  grid-column: span 7;
+}
+
+.narrow {
+  grid-column: span 5;
+  margin-top: 10vw;
+}
+
+.third {
+  grid-column: span 4;
+}
+
+.media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 3px;
+  aspect-ratio: 16 / 10;
+  background: var(--s1);
+}
+
+.narrow .media,
+.third .media {
+  aspect-ratio: 4 / 5;
+}
+
+.full .media {
+  aspect-ratio: 21 / 9;
+}
+
+.frame {
+  transition: transform 1.4s var(--ease);
+}
+
+.card:hover .frame,
+.card:focus-visible .frame {
+  transform: scale(1.045);
+}
+
+.tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(237, 232, 224, 0.92);
+  z-index: 2;
+}
+
+.play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  border-radius: 50%;
+  border: 1px solid rgba(237, 232, 224, 0.7);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.5s var(--ease);
+  z-index: 2;
+}
+
+.card:hover .play,
+.card:focus-visible .play {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  padding-top: 16px;
+}
+
+.title {
+  font: 500 clamp(26px, 2.4vw, 36px) / 1.08 var(--serif);
+}
+
+.client {
+  font-size: 14px;
+  color: var(--mut);
+}
+
+.year {
+  grid-row: 1;
+  grid-column: 2;
+  font-size: 14px;
+  color: var(--mut);
+  align-self: center;
+}
+
+@media (hover: none) {
+  .play {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .wide,
+  .narrow,
+  .third {
+    grid-column: span 6;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .wide,
+  .narrow,
+  .third,
+  .full {
+    grid-column: span 12;
+  }
+
+  .card .media {
+    aspect-ratio: 4 / 5;
+  }
+}

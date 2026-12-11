@@ -1,0 +1,12 @@
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  font-size: 14px;
+  color: var(--mut);
+}
+
+.range {
+  flex: 1;
+}

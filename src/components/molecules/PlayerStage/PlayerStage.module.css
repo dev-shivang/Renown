@@ -1,0 +1,30 @@
+.stage {
+  position: relative;
+  flex: none;
+  align-self: center;
+  width: min(100%, calc(64svh * var(--r)));
+  background: #000;
+  overflow: hidden;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  background: #000;
+}
+
+.video {
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+
+/* The poster attribute already shows; fade the moving picture over it. */
+.ready {
+  opacity: 1;
+}

@@ -1,0 +1,48 @@
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 88px;
+  height: 88px;
+  margin: -44px 0 0 -44px;
+  z-index: 95;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.cursor i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: scale(0.1);
+  transition:
+    transform 0.55s var(--ease),
+    background 0.4s;
+}
+
+.cursor span {
+  position: relative;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bg);
+  opacity: 0;
+  transition: opacity 0.3s;
+  text-transform: capitalize;
+}
+
+.on i {
+  transform: scale(1);
+  background: var(--acc);
+}
+
+.on span {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}

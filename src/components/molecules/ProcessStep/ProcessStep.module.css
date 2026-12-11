@@ -1,0 +1,47 @@
+.step {
+  padding: 0 0 72px 36px;
+  display: grid;
+  gap: 10px;
+  position: relative;
+}
+
+.step::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--acc);
+}
+
+.when {
+  font-size: 14px;
+  color: var(--acc);
+}
+
+.title {
+  font-size: clamp(30px, 3.2vw, 44px);
+}
+
+.body {
+  color: var(--mut);
+  max-width: 52ch;
+  font-size: 17px;
+}
+
+.bts {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 16 / 9;
+  border-radius: 3px;
+  background: var(--s1);
+  margin-top: 12px;
+}
+
+.caption {
+  font-size: 13px;
+  color: var(--mut);
+}

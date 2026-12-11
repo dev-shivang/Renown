@@ -1,0 +1,4 @@
+.grade {
+  padding-block: clamp(110px, 12vw, 180px);
+  border-top: 1px solid var(--line);
+}

@@ -1,0 +1,74 @@
+.contact {
+  padding-block: clamp(110px, 12vw, 180px);
+  border-top: 1px solid var(--line);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.intro {
+  display: grid;
+  gap: 24px;
+}
+
+.intro > p:first-child {
+  margin-bottom: 0;
+}
+
+.title {
+  font-size: clamp(48px, 6.6vw, 104px);
+}
+
+.body {
+  max-width: 44ch;
+}
+
+.mail {
+  font: 500 clamp(24px, 2.4vw, 32px) / 1.2 var(--serif);
+  color: var(--acc);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.mail:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+}
+
+.submit {
+  grid-column: 1 / -1;
+}
+
+.submit > button {
+  min-width: 180px;
+}
+
+.status {
+  grid-column: 1 / -1;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 15px;
+}
+
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+}

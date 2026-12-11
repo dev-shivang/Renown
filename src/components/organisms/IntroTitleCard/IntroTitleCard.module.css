@@ -1,0 +1,101 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--intro-bg);
+  overflow: hidden;
+  /* Safety net: never block the page if scripts fail to load. */
+  animation: release 0.01s 9s forwards;
+}
+
+:global(:root[data-intro='skip']) .intro {
+  display: none;
+}
+
+@keyframes release {
+  to {
+    visibility: hidden;
+  }
+}
+
+.beam {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 45% at 50% 50%, var(--beam), transparent 70%);
+  animation: flicker 0.11s steps(1) infinite;
+}
+
+@keyframes flicker {
+  50% {
+    opacity: 0.75;
+  }
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: var(--flash);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  opacity: 0;
+  text-align: center;
+  padding: 16px;
+}
+
+.name {
+  font: 500 clamp(54px, 9vw, 132px) / 1 var(--serif);
+  letter-spacing: -0.02em;
+}
+
+.presents {
+  font: italic 400 clamp(22px, 2.4vw, 32px) / 1 var(--serif);
+  color: var(--mut);
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: var(--lb);
+  opacity: 0;
+}
+
+.top {
+  top: 0;
+}
+
+.bottom {
+  bottom: 0;
+}
+
+.skip {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 24px;
+  z-index: 2;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.skip:hover {
+  background: var(--ink);
+  color: var(--bg);
+}

@@ -1,0 +1,53 @@
+.eyebrow {
+  font-size: 13px;
+  color: var(--mut);
+  margin-bottom: 18px;
+}
+
+.heading {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.display {
+  font-size: clamp(60px, 11vw, 180px);
+  line-height: 0.92;
+}
+
+.section {
+  font-size: clamp(40px, 6vw, 88px);
+}
+
+.title {
+  font-size: clamp(40px, 5vw, 68px);
+}
+
+.card {
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: 1.08;
+}
+
+.muted {
+  color: var(--mut);
+}
+
+.accent {
+  color: var(--acc);
+}
+
+.lead {
+  font-size: 17px;
+}
+
+.small {
+  font-size: 14px;
+}
+
+.timecode {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}

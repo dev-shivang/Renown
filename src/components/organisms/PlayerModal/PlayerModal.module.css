@@ -1,0 +1,74 @@
+.player {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: #050506;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
+}
+
+.wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  transform: scaleY(0);
+  pointer-events: none;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 14px max(3vw, 16px) 28px;
+  min-height: 100%;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--mut);
+  flex-wrap: wrap;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.controls {
+  align-self: center;
+  width: min(100%, calc(64svh * var(--r)));
+  min-width: min(100%, 360px);
+}
+
+.info {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 20px 56px;
+  max-width: 1180px;
+  width: 100%;
+  margin: 12px auto 0;
+}
+
+.title {
+  margin-bottom: 8px;
+}
+
+.side {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  font-size: 16px;
+}
+
+@media (max-width: 720px) {
+  .info {
+    grid-template-columns: 1fr;
+  }
+}
